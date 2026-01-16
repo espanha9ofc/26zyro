@@ -1,25 +1,18 @@
 const express = require("express");
-const cors = require("cors");
 
 const app = express();
-app.use(cors());
-app.use(express.json());
 
-// rota shared
+// rota inicial
+app.get("/", (req, res) => {
+    res.send("API ONLINE - TWO6ZYRO");
+});
+
+// rota shared (texto pra todo mundo)
 app.get("/shared/:id/:status", (req, res) => {
-    const id = req.params.id;
-    const status = req.params.status;
-
-    res.json({
-        success: true,
-        id: id,
-        status: status,
-        online: status === "LIVE",
-        time: new Date().toISOString()
-    });
+    res.send("nem vem aqui já é do zyro!");
 });
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log("API rodando na porta " + PORT);
+    console.log("API rodando");
 });
